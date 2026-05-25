@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💖 Dejt</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#ffb6c1,#ff6f91);
+overflow:hidden;
+color:white;
+}
+
+/* SCREEN */
+.screen{
+display:none;
+height:100vh;
+padding:20px;
+text-align:center;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+.active{display:flex;}
+
+h1{
+font-size:24px;
+line-height:1.4;
+max-width:90%;
+}
+
+/* BUTTONS */
+button{
+padding:12px 18px;
+border:none;
+border-radius:25px;
+font-size:16px;
+margin:8px 0;
+width:200px;
+cursor:pointer;
+}
+
+.primary{
+background:white;
+color:#ff3b6b;
+font-weight:700;
+}
+
+.noStatic{
+background:#ff3b6b;
+color:white;
+opacity:0.85;
+cursor:default;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:18px;
+max-width:320px;
+}
+
+/* FOOD */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px;
+}
+
+.food{
+background:white;
+color:#ff3b6b;
+padding:10px;
+border-radius:15px;
+font-size:14px;
+}
+
+.food img{
+width:55px;
+height:55px;
+display:block;
+margin:auto;
+}
+
+.small{font-size:14px;opacity:.9;}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="p1">
+  <h1>Da li bi želela da ideš sa mnom na dejt? 💖</h1>
+
+  <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+    <button class="primary" onclick="next(2)">DA 😍</button>
+    <button class="noStatic">NE 🙃</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="p2">
+<h1>Pa čekaj… ti si rekla “super”? 😏</h1>
+<button class="primary" onclick="next(3)">okej okej 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="p3">
+<h1>Kada si slobodna? 📅</h1>
+
+<input type="date" id="date"/>
+
+<p>Izaberi vreme ⏰</p>
+
+<button class="primary" onclick="time(17)">17h</button>
+<button class="primary" onclick="time(18)">18h</button>
+<button class="primary" onclick="time(19)">19h</button>
+<button class="primary" onclick="time(20)">20h</button>
+
+<p id="ttext" class="card small"></p>
+
+<button class="primary" onclick="next(4)">Nastavi 👉</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="p4">
+<h1>U kom smo fazonu? 🍽️</h1>
+
+<div class="grid">
+
+<div class="food" onclick="food('Pizza 🍕')">
+<img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png"/>
+<p>Pizza</p>
+</div>
+
+<div class="food" onclick="food('Burger 🍔')">
+<img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"/>
+<p>Burger</p>
+</div>
+
+<div class="food" onclick="food('Pasta 🍝')">
+<img src="https://cdn-icons-png.flaticon.com/512/5787/5787016.png"/>
+<p>Pasta</p>
+</div>
+
+<div class="food" onclick="food('Sushi 🍣')">
+<img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png"/>
+<p>Sushi</p>
+</div>
+
+<div class="food" onclick="food('Nesto drugo 😏')">
+<img src="https://cdn-icons-png.flaticon.com/512/565/565547.png"/>
+<p>Nesto drugo</p>
+</div>
+
+</div>
+
+<p id="ftext" class="card"></p>
+
+<button class="primary" onclick="next(5)">Završi 💖</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="screen" id="p5">
+<h1>💖 Drago mi je što nisi rekla NE</h1>
+
+<p id="final" class="card"></p>
+
+<h3>Vidimo se u odabrano vreme.</h3>
+<p>Dolazim po tebe, budi spremna 😉</p>
+</div>
+
+<script>
+
+let t="",f="";
+
+function next(n){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+/* time */
+function time(x){
+t=x;
+
+let msg={
+17:"17h → večeramo sa penzionerima 😂",
+18:"18h → idealno 😌",
+19:"19h → već sam gladan 😤",
+20:"20h → doručak ili večera? 😂"
+}[x];
+
+document.getElementById("ttext").innerText=msg;
+}
+
+/* food */
+function food(x){
+f=x;
+document.getElementById("ftext").innerText="Izabrano: "+x;
+}
+
+/* finish text */
+document.getElementById("final").innerText=
+"Dogovoreno: "+t+"h + "+f;
+
+</script>
+
+</body>
+</html>
